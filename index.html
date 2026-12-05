@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no"
+    />
+    <meta name="theme-color" content="#07080b" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <title>Tidewyrm · Vault Grade 9</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Bebas+Neue&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #07080b;
+        --cream: #e8ddc8;
+        --cyan: #2edcff;
+        --muted: #9aa6b2;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse 80% 55% at 50% 42%, #123044 0%, #0b1016 42%, var(--bg) 75%);
+        color: var(--cream);
+        font-family: Inter, system-ui, sans-serif;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+      }
+      #view {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        outline: none;
+      }
+      .vignette {
+        pointer-events: none;
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(ellipse at 50% 45%, transparent 42%, rgba(0,0,0,0.45) 100%);
+        z-index: 2;
+      }
+      header {
+        pointer-events: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        padding: calc(18px + env(safe-area-inset-top)) 22px 0;
+        z-index: 3;
+        text-align: center;
+      }
+      header .brand {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 34px;
+        letter-spacing: 0.22em;
+        line-height: 1;
+        color: #f4f1ea;
+      }
+      header .brand span { color: var(--cyan); }
+      header .sub {
+        margin-top: 6px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      #hint {
+        pointer-events: none;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: calc(22px + env(safe-area-inset-bottom));
+        z-index: 3;
+        text-align: center;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        padding: 0 20px;
+      }
+      #loader {
+        position: fixed;
+        inset: 0;
+        z-index: 4;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background: #07080b;
+        transition: opacity 0.5s ease, visibility 0.5s ease;
+      }
+      #loader.hide {
+        opacity: 0;
+        visibility: hidden;
+      }
+      #loader .mark {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 42px;
+        letter-spacing: 0.22em;
+        color: #f4f1ea;
+      }
+      #loader .mark span { color: var(--cyan); }
+      #loader .bar {
+        width: 96px;
+        height: 2px;
+        background: #1a242c;
+        overflow: hidden;
+        border-radius: 2px;
+      }
+      #loader .bar i {
+        display: block;
+        width: 40%;
+        height: 100%;
+        background: var(--cyan);
+        animation: load 1s ease-in-out infinite;
+      }
+      @keyframes load {
+        0% { transform: translateX(-120%); }
+        100% { transform: translateX(340%); }
+      }
+      #fail {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 5;
+        place-items: center;
+        text-align: center;
+        padding: 24px;
+        background: #07080b;
+        color: var(--cream);
+      }
+      #fail.show { display: grid; }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="loader">
+      <div class="mark">VAULT <span>GRADE</span></div>
+      <div class="bar"><i></i></div>
+    </div>
+    <div id="fail">
+      <p>This demo needs a browser with WebGL.<br />Try opening the link in Chrome or Safari.</p>
+    </div>
+    <canvas id="view"></canvas>
+    <div class="vignette"></div>
+    <header>
+      <div class="brand">VAULT <span>GRADE</span></div>
+      <div class="sub">Tidewyrm · 015/120 · Grade 9 Mint</div>
+    </header>
+    <div id="hint">Drag to spin · pinch or scroll to zoom · double-tap to reset</div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
